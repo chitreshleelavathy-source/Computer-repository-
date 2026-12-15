@@ -1,0 +1,56 @@
+
+def ROL(num, positions):
+    print("\nRotate Left Without Carry (ROL)")
+    print("Original Number:", format(num, '08b'))
+
+    for i in range(positions):
+        msb = (num >> 7) & 1
+        num = ((num << 1) & 255) | msb
+        print("After rotation", i+1, ":", format(num, '08b'))
+
+    return num
+
+
+def RCL(num, carry, positions):
+    print("\nRotate Left With Carry (RCL)")
+    print("Original Number:", format(num, '08b'))
+    print("Initial Carry:", carry)
+
+    for i in range(positions):
+        msb = (num >> 7) & 1
+        num = ((num << 1) & 255) | carry
+        carry = msb
+
+        print("After rotation", i+1, ":",
+              format(num, '08b'), "Carry:", carry)
+
+    return num, carry
+
+
+number = int('10110110', 2)
+
+rol_result = ROL(number, 2)
+print("Final ROL Result:", format(rol_result, '08b'))
+
+rcl_result, final_carry = RCL(number, 0, 2)
+print("Final RCL Result:", format(rcl_result, '08b'))
+print("Final Carry:", final_carry)
+
+
+
+
+
+out put---
+Rotate Left Without Carry (ROL)
+Original Number: 10110110
+After rotation 1 : 01101101
+After rotation 2 : 11011010
+Final ROL Result: 11011010
+
+Rotate Left With Carry (RCL)
+Original Number: 10110110
+Initial Carry: 0
+After rotation 1 : 01101100 Carry: 1
+After rotation 2 : 11011001 Carry: 0
+Final RCL Result: 11011001
+Final Carry: 0
