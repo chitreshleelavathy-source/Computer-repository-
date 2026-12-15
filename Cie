@@ -1,0 +1,44 @@
+
+def to_8bit(n):
+    return format(n & 0xFF, '08b')
+
+def binary_subtraction(a, b):
+    result = a - b
+
+    print("First Operand :", to_8bit(a))
+    print("Second Operand:", to_8bit(b))
+
+    binary_result = to_8bit(result)
+    print("Binary Result :", binary_result)
+    print("Decimal Result:", result)
+
+    if result < -128 or result > 127:
+        print("Overflow: YES")
+    else:
+        print("Overflow: NO")
+
+    print("-" * 35)
+
+
+print("Expression 1: 45 - (+19)")
+binary_subtraction(45, 19)
+
+print("Expression 2: (-35) - (-12)")
+binary_subtraction(-35, -12)
+
+
+Expression 1: 45 - (+19)
+First Operand : 00101101
+Second Operand: 00010011
+Binary Result : 00011010
+Decimal Result: 26
+Overflow: NO
+
+-----------------------------------
+
+Expression 2: (-35) - (-12)
+First Operand : 11011101
+Second Operand: 11110100
+Binary Result : 11101001
+Decimal Result: -23
+Overflow: NO
